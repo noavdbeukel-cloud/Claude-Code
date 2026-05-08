@@ -1,0 +1,82 @@
+/* Design tokens — single source of truth for the design system.
+   Edit here and every component updates. */
+
+:root {
+  /* ─── Color: surfaces ─── */
+  --color-bg: #fffdfb;
+  --color-surface: #f5eee7;     /* warm beige — used for active states, tags, shells */
+  --color-card: #fffdfb;
+  --color-white: #ffffff;       /* Figma var: Main palette/Neutral 000 */
+
+  /* ─── Color: borders ─── */
+  --color-border: #e2e1e6;
+  --color-border-strong: #d3d3d3;
+  --color-border-card: #b6b2af;
+  --color-border-subtle: #c0c0c0;
+
+  /* ─── Color: text ─── */
+  --color-text: #1c1b19;
+  --color-text-muted: #545454;
+  --color-text-soft: #515151;
+  --color-text-heading: #242035; /* Figma var: Neutral/Neutral 950 */
+  --color-text-meta: #232323;
+  --color-text-profile: #302c41;
+
+  /* ─── Color: brand ─── */
+  --color-brand: #eb7100;        /* Chegg orange */
+
+  /* ─── Color: status (score pills) ─── */
+  --color-high-bg: #e3efe6;
+  --color-high-fg: #177945;
+  --color-med-bg:  #fceee3;
+  --color-med-fg:  #ad5a0d;
+  --color-low-bg:  #fce5e3;
+  --color-low-fg:  #b72c10;
+
+  /* ─── Spacing scale ─── */
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 18px;
+  --space-7: 24px;
+  --space-8: 28px;
+
+  /* ─── Radii ─── */
+  --radius-xs: 4px;
+  --radius-sm: 7px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-pill: 33px;
+  --radius-tab:  41px;
+  --radius-score: 52px;
+  --radius-full: 9999px;
+
+  /* ─── Typography ─── */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --text-xs:  10px;
+  --text-sm:  12px;
+  --text-md:  14px;
+  --text-lg:  16px;
+  --text-xl:  18px;
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.3;
+  --leading-snug:  1.42;
+  --leading-normal: 1.5;
+
+  --tracking-tight: 0.25px;
+  --tracking-wide:  0.35px;
+
+  /* ─── Borders ─── */
+  --hairline: 0.5px solid var(--color-border-strong);
+  --hairline-card: 0.5px solid var(--color-border-card);
+  --hairline-subtle: 0.5px solid var(--color-border-subtle);
+}

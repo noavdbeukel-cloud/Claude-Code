@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chegg Career Tool — Design System</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="components.css" />
+    <style>
+      .sg-shell { max-width: 1100px; margin: 0 auto; padding: 48px 32px 96px; }
+      .sg-title { font-size: 32px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.5px; }
+      .sg-sub { color: var(--color-text-muted); margin: 0 0 48px; }
+      .sg-section { margin-bottom: 56px; }
+      .sg-h2 { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+      .sg-help { color: var(--color-text-muted); margin: 0 0 20px; font-size: 13px; }
+      .sg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+      .sg-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+      .sg-stack > * + * { margin-top: 12px; }
+      .sg-card { background: #fff; border: 1px solid var(--color-border); border-radius: 12px; padding: 16px; }
+      .sg-swatch { display: flex; flex-direction: column; gap: 8px; }
+      .sg-swatch .chip { height: 56px; border-radius: 8px; border: 1px solid var(--color-border); }
+      .sg-swatch .meta { display: flex; flex-direction: column; gap: 2px; }
+      .sg-swatch .name { font-size: 13px; font-weight: 600; color: var(--color-text); }
+      .sg-swatch .hex { font-size: 12px; color: var(--color-text-muted); font-family: ui-monospace, Menlo, monospace; }
+      .sg-type { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--color-border); }
+      .sg-type .label { font-size: 12px; color: var(--color-text-muted); font-family: ui-monospace, Menlo, monospace; }
+      .sg-spacer { background: repeating-linear-gradient(45deg, #f5eee7, #f5eee7 4px, transparent 4px, transparent 8px); border-radius: 4px; }
+      code { background: #f5eee7; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-family: ui-monospace, Menlo, monospace; }
+    </style>
+  </head>
+  <body>
+    <div class="sg-shell">
+      <h1 class="sg-title">Chegg Career Tool — Design System</h1>
+      <p class="sg-sub">Tokens and reusable components used across the product.</p>
+
+      <!-- ───── COLORS ───── -->
+      <section class="sg-section">
+        <h2 class="sg-h2">Colors</h2>
+        <p class="sg-help">Tokens live in <code>tokens.css</code> as CSS custom properties.</p>
+
+        <h3 style="font-size:14px;margin:16px 0 8px;color:var(--color-text-muted)">Surfaces</h3>
+        <div class="sg-grid">
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-bg)"></div><div class="meta"><span class="name">--color-bg</span><span class="hex">#fffdfb</span></div></div>
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-surface)"></div><div class="meta"><span class="name">--color-surface</span><span class="hex">#f5eee7</span></div></div>
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-card)"></div><div class="meta"><span class="name">--color-card</span><span class="hex">#fffdfb</span></div></div>
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-white)"></div><div class="meta"><span class="name">--color-white</span><span class="hex">#ffffff</span></div></div>
+        </div>
+
+        <h3 style="font-size:14px;margin:24px 0 8px;color:var(--color-text-muted)">Brand & text</h3>
+        <div class="sg-grid">
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-brand)"></div><div class="meta"><span class="name">--color-brand</span><span class="hex">#eb7100</span></div></div>
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-text)"></div><div class="meta"><span class="name">--color-text</span><span class="hex">#1c1b19</span></div></div>
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-text-muted)"></div><div class="meta"><span class="name">--color-text-muted</span><span class="hex">#545454</span></div></div>
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-text-heading)"></div><div class="meta"><span class="name">--color-text-heading</span><span class="hex">#242035</span></div></div>
+        </div>
+
+        <h3 style="font-size:14px;margin:24px 0 8px;color:var(--color-text-muted)">Status (score pills)</h3>
+        <div class="sg-grid">
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-high-bg)"></div><div class="meta"><span class="name">--color-high-bg / fg</span><span class="hex">#e3efe6 / #177945</span></div></div>
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-med-bg)"></div><div class="meta"><span class="name">--color-med-bg / fg</span><span class="hex">#fceee3 / #ad5a0d</span></div></div>
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-low-bg)"></div><div class="meta"><span class="name">--color-low-bg / fg</span><span class="hex">#fce5e3 / #b72c10</span></div></div>
+        </div>
+      </section>
+
+      <!-- ───── TYPOGRAPHY ───── -->
+      <section class="sg-section">
+        <h2 class="sg-h2">Typography</h2>
+        <p class="sg-help">Inter as fallback for Aspira. Sizes: <code>--text-xs</code> through <code>--text-xl</code>.</p>
+        <div class="sg-card">
+          <div class="sg-type"><span class="label">--text-xl / 18px / bold</span><span style="font-size:18px;font-weight:700">Data Analyst</span></div>
+          <div class="sg-type"><span class="label">--text-lg / 16px / bold</span><span style="font-size:16px;font-weight:700">What this job is actually saying</span></div>
+          <div class="sg-type"><span class="label">--text-md / 14px / regular</span><span style="font-size:14px">About the role: We are looking for a Junior Data Analyst…</span></div>
+          <div class="sg-type"><span class="label">--text-sm / 12px / medium</span><span style="font-size:12px;font-weight:500">Today</span></div>
+          <div class="sg-type"><span class="label">--text-xs / 10px / semibold</span><span style="font-size:10px;font-weight:600">Read more</span></div>
+        </div>
+      </section>
+
+      <!-- ───── SPACING ───── -->
+      <section class="sg-section">
+        <h2 class="sg-h2">Spacing</h2>
+        <p class="sg-help">8-point inspired scale.</p>
+        <div class="sg-stack">
+          <div class="sg-row"><span class="sg-spacer" style="width:4px;height:24px"></span><code>--space-1</code> 4px</div>
+          <div class="sg-row"><span class="sg-spacer" style="width:6px;height:24px"></span><code>--space-2</code> 6px</div>
+          <div class="sg-row"><span class="sg-spacer" style="width:8px;height:24px"></span><code>--space-3</code> 8px</div>
+          <div class="sg-row"><span class="sg-spacer" style="width:12px;height:24px"></span><code>--space-4</code> 12px</div>
+          <div class="sg-row"><span class="sg-spacer" style="width:16px;height:24px"></span><code>--space-5</code> 16px</div>
+          <div class="sg-row"><span class="sg-spacer" style="width:18px;height:24px"></span><code>--space-6</code> 18px</div>
+          <div class="sg-row"><span class="sg-spacer" style="width:24px;height:24px"></span><code>--space-7</code> 24px</div>
+          <div class="sg-row"><span class="sg-spacer" style="width:28px;height:24px"></span><code>--space-8</code> 28px</div>
+        </div>
+      </section>
+
+      <!-- ───── RADII ───── -->
+      <section class="sg-section">
+        <h2 class="sg-h2">Radii</h2>
+        <div class="sg-grid">
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-surface);border-radius:var(--radius-xs)"></div><div class="meta"><span class="name">--radius-xs</span><span class="hex">4px</span></div></div>
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-surface);border-radius:var(--radius-sm)"></div><div class="meta"><span class="name">--radius-sm</span><span class="hex">7px</span></div></div>
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-surface);border-radius:var(--radius-md)"></div><div class="meta"><span class="name">--radius-md</span><span class="hex">12px</span></div></div>
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-surface);border-radius:var(--radius-lg)"></div><div class="meta"><span class="name">--radius-lg</span><span class="hex">24px</span></div></div>
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-surface);border-radius:var(--radius-xl)"></div><div class="meta"><span class="name">--radius-xl</span><span class="hex">28px</span></div></div>
+          <div class="sg-swatch"><div class="chip" style="background:var(--color-surface);border-radius:var(--radius-pill)"></div><div class="meta"><span class="name">--radius-pill</span><span class="hex">33px</span></div></div>
+        </div>
+      </section>
+
+      <!-- ───── COMPONENTS ───── -->
+      <section class="sg-section">
+        <h2 class="sg-h2">Buttons</h2>
+        <p class="sg-help"><code>.btn</code> with <code>--xs</code>, <code>--sm</code>, <code>--md</code>; <code>.btn--tab</code>, <code>.btn--ghost</code>.</p>
+        <div class="sg-card sg-row">
+          <button class="btn btn--xs">Read more</button>
+          <button class="btn btn--sm">Tailor resume to job</button>
+          <button class="btn btn--md">Start new job search</button>
+          <button class="btn btn--tab">Saved</button>
+          <button class="btn btn--tab is-active"><span class="badge">10</span>Recent</button>
+        </div>
+      </section>
+
+      <section class="sg-section">
+        <h2 class="sg-h2">Badge</h2>
+        <p class="sg-help"><code>.badge</code> — small numeric chip on the brand color.</p>
+        <div class="sg-card sg-row">
+          <span class="badge">1</span>
+          <span class="badge">10</span>
+          <span class="badge">99</span>
+        </div>
+      </section>
+
+      <section class="sg-section">
+        <h2 class="sg-h2">Tag</h2>
+        <p class="sg-help"><code>.tag</code> — neutral pill used for location, salary, etc.</p>
+        <div class="sg-card sg-row">
+          <span class="tag">Los Angeles, CA</span>
+          <span class="tag">Remote</span>
+          <span class="tag">$40-65k</span>
+        </div>
+      </section>
+
+      <section class="sg-section">
+        <h2 class="sg-h2">Filter chip</h2>
+        <p class="sg-help"><code>.filter-chip</code> with optional chevron.</p>
+        <div class="sg-card sg-row">
+          <button class="filter-chip">My job types <span class="filter-chip__chev">▾</span></button>
+          <button class="filter-chip">Location <span class="filter-chip__chev">▾</span></button>
+          <button class="filter-chip">Scores <span class="filter-chip__chev">▾</span></button>
+        </div>
+      </section>
+
+      <section class="sg-section">
+        <h2 class="sg-h2">Score pill (Indicator)</h2>
+        <p class="sg-help"><code>.score</code> with modifiers <code>--high</code>, <code>--med</code>, <code>--low</code>.</p>
+        <div class="sg-card sg-row">
+          <span class="score score--high"><span class="score__pill"><b>95</b><sup>%</sup></span>Role fit</span>
+          <span class="score score--med"><span class="score__pill"><b>65</b><sup>%</sup></span>Ready to apply</span>
+          <span class="score score--low"><span class="score__pill"><b>45</b><sup>%</sup></span>Ready to apply</span>
+        </div>
+      </section>
+
+      <section class="sg-section">
+        <h2 class="sg-h2">Avatars & logos</h2>
+        <div class="sg-card sg-row">
+          <span class="brand-tile">C</span>
+          <span class="avatar"></span>
+          <span class="company-logo">S</span>
+        </div>
+      </section>
+
+      <section class="sg-section">
+        <h2 class="sg-h2">Nav item</h2>
+        <p class="sg-help"><code>.nav-item</code> with <code>.is-active</code> modifier.</p>
+        <div class="sg-card" style="display:flex;flex-direction:column;gap:6px;width:160px">
+          <a class="nav-item" href="#"><span class="nav-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>Home</a>
+          <a class="nav-item is-active" href="#"><span class="nav-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg></span>Jobs</a>
+          <a class="nav-item" href="#"><span class="nav-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span>My CV</a>
+        </div>
+      </section>
+
+      <section class="sg-section">
+        <h2 class="sg-h2">Day row</h2>
+        <p class="sg-help"><code>.day-row</code> — collapsed timeline section.</p>
+        <div class="sg-card sg-stack" style="display:flex;flex-direction:column;gap:8px">
+          <button class="day-row">▸ Yesterday</button>
+          <button class="day-row">▸ Saturday</button>
+          <button class="day-row">▸ March 5th</button>
+        </div>
+      </section>
+
+      <section class="sg-section">
+        <h2 class="sg-h2">Insight card</h2>
+        <p class="sg-help"><code>.insight-card</code> with <code>__title</code> and <code>__body</code>.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:780px">
+          <div class="insight-card">
+            <h4 class="insight-card__title">What this job is actually saying:</h4>
+            <p class="insight-card__body">Your resume leads with [what's currently first], but for this role [different experience] is the stronger signal.</p>
+            <button class="btn btn--xs" style="align-self:flex-start">Read more</button>
+          </div>
+          <div class="insight-card">
+            <h4 class="insight-card__title">How the hiring manager might view your profile:</h4>
+            <p class="insight-card__body">Something you might not realize: the fact that your coursework involved</p>
+            <button class="btn btn--xs" style="align-self:flex-start">Read more</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="sg-section">
+        <h2 class="sg-h2">Job card</h2>
+        <p class="sg-help"><code>.job-shell</code> wraps <code>.job</code>. Composes most components above.</p>
+        <div class="job-shell" style="max-width:750px">
+          <article class="job">
+            <header style="display:flex;justify-content:space-between;align-items:center">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="company-logo">S</span>
+                <div>
+                  <h3 style="margin:0;font-size:18px;font-weight:700;letter-spacing:0.35px">Data Analyst</h3>
+                  <p style="margin:0;font-size:14px">Swooped</p>
+                </div>
+              </div>
+              <div style="display:flex;gap:24px;align-items:center">
+                <span class="score score--med"><span class="score__pill"><b>65</b><sup>%</sup></span>Ready to apply</span>
+                <span class="score score--high"><span class="score__pill"><b>95</b><sup>%</sup></span>Role fit</span>
+              </div>
+            </header>
+            <hr class="job__divider" />
+            <div class="meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Posted: 2 weeks ago
+            </div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap">
+              <span class="tag">Los Angeles, CA</span>
+              <span class="tag">Remote</span>
+              <span class="tag">$40-65k</span>
+            </div>
+            <p style="margin:0;font-size:14px;letter-spacing:0.35px"><strong style="font-weight:500">About The Role:</strong> We are looking for a Junior Data Analyst to support data-driven decision-making across our video game portfolio.</p>
+            <button class="btn btn--xs" style="align-self:flex-start">Read more</button>
+          </article>
+        </div>
+      </section>
+
+      <p style="color:var(--color-text-muted);font-size:13px;margin-top:48px">Edit <code>tokens.css</code> and every component on this page updates.</p>
+    </div>
+  </body>
+</html>
